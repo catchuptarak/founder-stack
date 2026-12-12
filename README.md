@@ -20,12 +20,14 @@ Claude Founder Kit is an open-source toolkit for [Claude Code](https://claude.ai
 
 ## What's included
 
-- **18 skills** covering idea evaluation, MVP definition, architecture design, feature development, code review, security auditing, AI engineering, deployment and more
-- **9 specialized agents** (startup advisor, product manager, software architect, security engineer, AI engineer, etc.)
-- **5 project templates** (SaaS, AI application, API-only, landing page, existing repo integration)
+- **20 skills** covering idea evaluation, MVP definition, architecture design, database design, API design, feature development, code review, testing, refactoring, security auditing, AI engineering, UX review, performance auditing, growth planning, deployment and more
+- **10 specialized agents** (startup advisor, product manager, software architect, staff engineer, security engineer, AI engineer, frontend engineer, devops engineer, growth advisor, technical writer)
+- **10 capability packs** — install only what you need by role or workflow
+- **5 project templates** (SaaS, AI application, API-only, existing repo integration, new project)
 - **Two operating modes** — Founder Mode (plain English) and Engineering Mode (technical depth)
 - **Project memory system** — context persists across Claude Code sessions
-- **Installation scripts** for macOS, Linux and Windows
+- **Project initialization scripts** — `init-project.sh` for new projects, `integrate-project.sh` for existing repos
+- **Installation scripts** for macOS, Linux and Windows (bash + manual)
 
 ---
 
@@ -47,7 +49,8 @@ cd ~/.claude-founder-kit && ./install.sh
 
 ```bash
 mkdir my-product && cd my-product
-claude  # starts Claude Code
+~/.claude-founder-kit/init-project.sh .   # initialize project context
+claude                                     # start Claude Code
 # Then type: /founder-start
 ```
 
@@ -55,8 +58,16 @@ claude  # starts Claude Code
 
 ```bash
 cd my-existing-project
+~/.claude-founder-kit/integrate-project.sh .  # auto-detect stack, create context
 claude
-# Then type: /founder-start existing
+# Then type: /arch-design  (to understand the existing architecture)
+```
+
+### Install only what you need (capability packs)
+
+```bash
+./install.sh --list-packs           # see available packs
+./install.sh --pack=ai-engineering  # install AI engineering pack only
 ```
 
 ---
@@ -92,13 +103,21 @@ Switch modes at any time: tell Claude "switch to Founder Mode" or "switch to Eng
 | `/idea-eval` | Validate a business idea |
 | `/mvp-define` | Define your minimum viable product |
 | `/product-spec` | Write a feature specification |
+| `/product-roadmap` | Build a Now/Next/Later roadmap |
 | `/stack-select` | Choose the right technology stack |
 | `/arch-design` | Design or review system architecture |
+| `/database-design` | Design a database schema |
+| `/api-design` | Design a REST API specification |
 | `/feature-dev` | Plan and build a feature |
 | `/code-review` | Review code quality and security |
 | `/bug-investigate` | Diagnose and fix a bug |
+| `/test-write` | Write unit and integration tests |
+| `/refactor` | Improve code structure without changing behavior |
 | `/security-audit` | Comprehensive security review |
 | `/ai-feature` | Build an AI-powered feature |
+| `/ux-review` | Review UI/UX for usability and conversion |
+| `/performance-audit` | Identify performance bottlenecks |
+| `/growth-plan` | Build a user acquisition strategy |
 | `/deploy-guide` | Plan and execute deployment |
 
 ---
@@ -107,36 +126,68 @@ Switch modes at any time: tell Claude "switch to Founder Mode" or "switch to Eng
 
 ```
 claude-founder-kit/
-├── CLAUDE.md                   # Core instructions for Claude
-├── CONTRIBUTING.md             # How to contribute
-├── SECURITY.md                 # Security policy
-├── install.sh                  # Global installation script
-├── uninstall.sh                # Uninstall script
-├── validate.sh                 # Validate installation
-├── skills/                     # Reusable skill definitions
+├── CLAUDE.md                        # Core instructions for Claude
+├── CONTRIBUTING.md                  # How to contribute
+├── SECURITY.md                      # Security policy
+├── install.sh                       # Global installation script
+├── uninstall.sh                     # Uninstall script
+├── validate.sh                      # Validate installation
+├── init-project.sh                  # Initialize a new project
+├── integrate-project.sh             # Integrate into an existing project
+├── skills/                          # 20 reusable skill definitions
 │   ├── founder-start/SKILL.md
 │   ├── idea-eval/SKILL.md
 │   ├── mvp-define/SKILL.md
 │   ├── product-spec/SKILL.md
+│   ├── product-roadmap/SKILL.md
 │   ├── stack-select/SKILL.md
 │   ├── arch-design/SKILL.md
+│   ├── database-design/SKILL.md
+│   ├── api-design/SKILL.md
 │   ├── feature-dev/SKILL.md
 │   ├── code-review/SKILL.md
 │   ├── bug-investigate/SKILL.md
+│   ├── test-write/SKILL.md
+│   ├── refactor/SKILL.md
 │   ├── security-audit/SKILL.md
 │   ├── ai-feature/SKILL.md
+│   ├── ux-review/SKILL.md
+│   ├── performance-audit/SKILL.md
+│   ├── growth-plan/SKILL.md
 │   └── deploy-guide/SKILL.md
+├── packs/                           # 10 capability packs
+│   ├── founder-essentials.sh
+│   ├── product-management.sh
+│   ├── software-engineering.sh
+│   ├── backend-engineering.sh
+│   ├── frontend-engineering.sh
+│   ├── ai-engineering.sh
+│   ├── security.sh
+│   ├── devops-deployment.sh
+│   ├── growth-business.sh
+│   └── design-ux.sh
 ├── .claude/
-│   ├── agents/                 # Specialized AI agents
-│   └── commands/               # Reusable command definitions
-├── templates/                  # Project starter templates
-│   ├── new-project/            # Empty project initialization
-│   ├── saas/                   # SaaS application
-│   ├── ai-app/                 # AI-powered application
-│   ├── api-only/               # Backend API
-│   └── existing-repo/          # Existing project integration
-├── docs/                       # Detailed documentation
+│   └── agents/                      # 10 specialized AI agents
+│       ├── startup-advisor.md
+│       ├── product-manager.md
+│       ├── software-architect.md
+│       ├── staff-engineer.md
+│       ├── security-engineer.md
+│       ├── ai-engineer.md
+│       ├── devops-engineer.md
+│       ├── technical-writer.md
+│       ├── frontend-engineer.md
+│       └── growth-advisor.md
+├── templates/                       # Project starter templates
+│   ├── new-project/                 # Empty project initialization
+│   ├── saas/                        # SaaS application
+│   ├── ai-app/                      # AI-powered application
+│   ├── api-only/                    # Backend API
+│   └── existing-repo/               # Existing project integration
+├── docs/                            # Documentation
 │   ├── getting-started.md
+│   ├── installation-guide.md
+│   ├── capability-packs.md
 │   ├── founder-mode.md
 │   ├── engineering-mode.md
 │   ├── skills-guide.md
@@ -145,9 +196,9 @@ claude-founder-kit/
 │   ├── project-memory.md
 │   ├── example-founder-journey.md
 │   └── example-engineering-journey.md
-└── examples/                   # Complete worked examples
-    ├── task-manager/           # Non-technical founder example
-    └── ai-research-tool/       # Technical founder example
+└── examples/                        # Worked examples
+    ├── task-manager/                # Non-technical founder
+    └── ai-research-tool/            # Technical founder
 ```
 
 ---
@@ -157,6 +208,8 @@ claude-founder-kit/
 | Guide | Description |
 |---|---|
 | [Getting started](docs/getting-started.md) | Installation and first steps |
+| [Installation guide](docs/installation-guide.md) | All installation methods including packs |
+| [Capability packs](docs/capability-packs.md) | Install by role or workflow |
 | [Founder Mode guide](docs/founder-mode.md) | Complete walkthrough for non-technical founders |
 | [Engineering Mode guide](docs/engineering-mode.md) | Technical depth and advanced usage |
 | [Skills guide](docs/skills-guide.md) | Reference for all available skills |
