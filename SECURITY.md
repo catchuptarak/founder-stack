@@ -4,7 +4,7 @@
 
 Please do **not** report security vulnerabilities as public GitHub issues.
 
-Send a description of the vulnerability to [security@your-org.example.com](mailto:security@your-org.example.com).
+Send a description of the vulnerability to Tharak Sreedharan.
 
 Include:
 - Description of the vulnerability

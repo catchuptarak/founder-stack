@@ -229,10 +229,16 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+MIT License — Copyright (c) 2026 Tharak Sreedharan. See [LICENSE](LICENSE) for details.
 
 ---
 
 ## Security
 
 Please do not report security vulnerabilities as public issues. See [SECURITY.md](SECURITY.md).
+
+---
+
+## Author
+
+Created and maintained by [Tharak Sreedharan](https://github.com/catchuptarak).
